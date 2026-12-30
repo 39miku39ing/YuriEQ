@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>yurieq</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.antigravity.yurieq</string>
+    <key>CFBundleName</key>
+    <string>YuriEQ</string>
+    <key>CFBundleDisplayName</key>
+    <string>YuriEQ</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.2</string>
+    <key>CFBundleVersion</key>
+    <string>102</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>YuriEQ requires AppleEvents access to Apple Music and NetEase Cloud Music to detect track sample rate and eliminate SRC distortion.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>YuriEQ 使用 CoreAudio Process Tap 捕获系统无损音频流并应用 31 段高保真均衡器。</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>YuriEQ 在回退使用 BlackHole 虚拟音频设备时需要音频输入权限以接收系统音频流。</string>
+    <key>NSSystemAdministrationUsageDescription</key>
+    <string>YuriEQ 需要完全磁盘访问权限以精准读取网易云音乐无损/Hi-Res缓存音频头，消除系统 SRC 强制重采样。</string>
+</dict>
+</plist>

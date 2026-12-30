@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+dist/
+*.dmg
+*.app
+*.sha256
+.DS_Store
+._*
+*.tmp
+*.bak
+.vscode/
+.idea/

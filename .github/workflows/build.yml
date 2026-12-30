@@ -1,0 +1,44 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run unit tests & build Universal DMG
+        run: |
+          chmod +x scripts/build_release.sh
+          ./scripts/build_release.sh
+          DMG_FILE="$(ls dist/YuriEQ-v*-Universal.dmg)"
+          shasum -a 256 "$DMG_FILE" > "${DMG_FILE}.sha256"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YuriEQ-Universal-DMG
+          path: |
+            dist/YuriEQ-v*-Universal.dmg
+            dist/YuriEQ-v*-Universal.dmg.sha256
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/YuriEQ-v*-Universal.dmg
+            dist/YuriEQ-v*-Universal.dmg.sha256
+          overwrite_files: false
+          generate_release_notes: true
